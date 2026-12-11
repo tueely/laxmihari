@@ -1,0 +1,41 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "laxmihari",
+	"main": "./workers/app.ts",
+	"compatibility_date": "2025-10-08",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": { "enabled": true },
+	"upload_source_maps": true,
+
+	// laxmihari.tuee.ly points at this Worker. Cloudflare creates the DNS record
+	// and certificate on deploy (the tuee.ly zone is in the same account).
+	"routes": [{ "pattern": "laxmihari.tuee.ly", "custom_domain": true }],
+
+	// One database for everything: the online shop, the POS, stock, receipts,
+	// staff and their sessions, and uploaded photos. The website and the till
+	// read and write the same tables, so a sale at the counter changes what
+	// the website shows at once.
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "laxmihari-db",
+			"database_id": "a59173b4-d9d6-432a-855b-732b1cae8a44",
+			"migrations_dir": "migrations"
+		}
+	],
+
+	// Searches and basket checks from one IP address: at most 120 a minute.
+	// Counted at the edge, so they cost no database writes.
+	"ratelimits": [{ "name": "PUBLIC_LIMIT", "namespace_id": "4810", "simple": { "limit": 120, "period": 60 } }],
+
+	"vars": {
+		// Public values (safe to commit).
+		"SITE_URL": "https://laxmihari.tuee.ly"
+	}
+
+	// Secrets (never commit). Set with `npx wrangler secret put <NAME>`:
+	//   SESSION_SECRET   any long random string: openssl rand -base64 32
+	//   OWNER_PIN        the owner's 4-digit sign-in code (always works, can't be
+	//                    removed from inside the app)
+	// For local dev, copy .dev.vars.example to .dev.vars.
+}

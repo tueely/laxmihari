@@ -1,0 +1,371 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Laxmi Hari Limited: LHL blue and red on cool paper.
+
+  One family, Archivo, with its width axis doing the work: wide and heavy for
+  headings (like the stamped rating plate on electrical goods), normal for
+  reading, condensed with tabular figures for specs, codes and prices.
+
+  Blue is for actions and the header. Red is the brand mark and the things
+  that need attention: sale prices, out of stock, new orders. Green and amber
+  appear only as stock levels.
+*/
+@theme {
+  --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #1d3f9a; /* LHL blue: buttons, links, the header band */
+  --color-brand-deep: #142f78; /* pressed and hover */
+  --color-brand-soft: #e6ecf9; /* selected rows, quiet fills */
+  --color-navy: #0b1f4b; /* text and dark bands */
+  --color-signal: #d7262e; /* LHL red: brand mark, sale, attention */
+  --color-signal-deep: #ad1c23;
+  --color-signal-soft: #fdeced;
+  --color-paper: #f3f6fa; /* page background */
+  --color-line: #d7deea; /* borders and rules */
+  --color-steel: #52617a; /* secondary text (6:1 on paper) */
+  --color-go: #157347; /* in stock */
+  --color-go-soft: #e3f3ea;
+  --color-warn: #9a5b00; /* low stock */
+  --color-warn-soft: #fdf1dc;
+
+  /* Charts: one series colour (validated: lightness band, chroma, contrast on
+     white), a hairline grid one step off the surface. */
+  --color-chart: #2f63d6;
+  --color-chart-grid: #e6ebf3;
+
+  /* Wiring colours, for the cable drawing only. */
+  --color-wire-brown: #7a4a26;
+  --color-wire-blue: #2f63d6;
+  --color-wire-earth: #1f8a4c;
+  --color-wire-yellow: #f2c230;
+  --color-copper: #d08a4c;
+
+  --animate-shake: shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  @keyframes shake {
+    10%,
+    90% {
+      transform: translateX(-2px);
+    }
+    20%,
+    80% {
+      transform: translateX(4px);
+    }
+    30%,
+    50%,
+    70% {
+      transform: translateX(-7px);
+    }
+    40%,
+    60% {
+      transform: translateX(7px);
+    }
+  }
+}
+
+/* shadcn/ui tokens mapped onto the palette (dialogs, menus, the dashboard). */
+:root {
+  --radius: 0.5rem;
+  --background: #f3f6fa;
+  --foreground: #0b1f4b;
+  --card: #ffffff;
+  --card-foreground: #0b1f4b;
+  --popover: #ffffff;
+  --popover-foreground: #0b1f4b;
+  --primary: #1d3f9a;
+  --primary-foreground: #ffffff;
+  --secondary: #e6ecf9;
+  --secondary-foreground: #0b1f4b;
+  --muted: #eef2f8;
+  --muted-foreground: #52617a;
+  --accent: #e6ecf9;
+  --accent-foreground: #0b1f4b;
+  --destructive: #d7262e;
+  --border: #d7deea;
+  --input: #c4cfdf;
+  --ring: #1d3f9a;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01" off;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #ffffff;
+  }
+  /* Numbers line up in prices, stock and receipts. */
+  .tabular,
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* ── Type ─────────────────────────────────────── */
+  .stamp {
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+  .stamp-sm {
+    font-stretch: 118%;
+    font-weight: 750;
+    letter-spacing: -0.012em;
+    line-height: 1.08;
+  }
+  .spec {
+    font-stretch: 82%;
+    font-variant-numeric: tabular-nums;
+  }
+  .price {
+    font-stretch: 108%;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── Buttons ──────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.15rem;
+    border-radius: 0.375rem;
+    font-weight: 650;
+    font-size: 0.95rem;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease,
+      transform 0.1s ease;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-brand);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-brand-deep);
+  }
+  .btn-outline {
+    border: 1px solid var(--color-line);
+    background: #fff;
+    color: var(--color-navy);
+  }
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--color-brand);
+    background: var(--color-brand-soft);
+  }
+  .btn-ghost {
+    color: var(--color-navy);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--color-brand-soft);
+  }
+  .btn-light {
+    background: #fff;
+    color: var(--color-brand);
+  }
+  .btn-light:hover:not(:disabled) {
+    background: var(--color-brand-soft);
+  }
+  .btn-lg {
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    font-size: 1.02rem;
+  }
+
+  /* ── Chips: aisles and filters ────────────────── */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-navy);
+    font-size: 0.875rem;
+    font-weight: 550;
+    white-space: nowrap;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .chip:hover {
+    border-color: var(--color-brand);
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-current="page"],
+  .chip[data-active="true"] {
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+    color: #fff;
+  }
+
+  /* ── Rating plate: the product card ───────────── */
+  .plate {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 0.625rem;
+    overflow: hidden;
+  }
+  .plate-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.45rem 0.85rem;
+    border-bottom: 1px dashed var(--color-line);
+    color: var(--color-steel);
+    font-size: 0.75rem;
+    font-stretch: 82%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  /* A scroll row that hides its scrollbar (aisle chips on phones). */
+  .scroll-row {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* The home page's one moment: the cable's cores twist into place. */
+.lhl-cable-cores {
+  transform-origin: 200px 200px;
+  animation: lhl-twist 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes lhl-twist {
+  from {
+    transform: rotate(-50deg) scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Pressing a PIN key. */
+.pin-key {
+  transition:
+    background-color 0.12s ease,
+    transform 0.08s ease;
+}
+.pin-key:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Printing ─────────────────────────────────────
+   Receipts print on 80 mm till rolls; pick lists and reports on A4. Anything
+   marked .no-print is left off. A receipt to print is put in a .print-root
+   at the top of the page (see PrintableReceipt): when one is there, only it
+   prints, so the roll doesn't feed blank paper for the rest of the screen. */
+.print-root {
+  display: none;
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  body:has(> .print-root) > :not(.print-root) {
+    display: none !important;
+  }
+  .print-root {
+    display: block !important;
+  }
+  .print-root .receipt {
+    width: 72mm;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+.receipt {
+  font-size: 12px;
+  line-height: 1.35;
+  font-stretch: 90%;
+  font-variant-numeric: tabular-nums;
+  color: #000;
+}
