@@ -97,11 +97,11 @@ export function StatCard({
   const body = (
     <>
       <p className="text-sm text-steel">{label}</p>
-      <p className="price mt-1.5 text-[clamp(1.3rem,5.4vw,1.75rem)] leading-none text-navy">{value}</p>
+      <p className="price mt-2 break-words text-[clamp(1.3rem,5.4vw,1.75rem)] leading-tight text-navy">{value}</p>
       {sub && <p className={cn("mt-2 text-xs", tone === "good" ? "text-go" : tone === "bad" ? "text-signal-deep" : tone === "warn" ? "text-warn" : "text-steel")}>{sub}</p>}
     </>
   );
-  const cls = cn("block rounded-lg border border-line bg-white p-4", to && "hover:border-brand", className);
+  const cls = cn("block min-w-0 rounded-lg border border-line bg-white p-4", to && "hover:border-brand", className);
   return to ? (
     <Link to={to} className={cls}>
       {body}
