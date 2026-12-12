@@ -1,6 +1,11 @@
 {
   "name": "laxmihari",
   "private": true,
+  "license": "MIT",
+  "repository": "github:tueely/laxmihari",
+  "engines": {
+    "node": ">=22"
+  },
   "type": "module",
   "scripts": {
     "dev": "react-router dev",

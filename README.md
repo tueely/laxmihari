@@ -1,5 +1,9 @@
 # Laxmi Hari: shop, online ordering and till
 
+[![CI](https://github.com/tueely/laxmihari/actions/workflows/ci.yml/badge.svg)](https://github.com/tueely/laxmihari/actions/workflows/ci.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Good first issues](https://img.shields.io/github/issues/tueely/laxmihari/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/tueely/laxmihari/labels/good%20first%20issue)
+
 Online ordering for collection, an in-store till (POS) and staff dashboards for
 Laxmi Hari Limited, an electrical and hardware shop in Mombasa. Live at
 **https://laxmihari.tuee.ly**.
@@ -49,6 +53,9 @@ themselves under Team with a PIN of their own if they want one they can change.
 - A Workers rate limiter for search and basket checks
 
 ## Run it locally
+
+Requires Node 22 or later. You don't need a Cloudflare account: the Worker and
+its database both run on your machine.
 
 ```sh
 npm install
@@ -194,3 +201,15 @@ seconds and each open dashboard every 20 seconds, which is well within
 Cloudflare's limits. The Workers Paid plan ($5 a month) is recommended for a
 shop that relies on the till: the free plan caps CPU time per request and
 requests per day.
+
+## Contributing
+
+Contributions are welcome, from bug fixes to the next steps above. Start with a
+[good first issue](https://github.com/tueely/laxmihari/labels/good%20first%20issue)
+and read [CONTRIBUTING.md](CONTRIBUTING.md) for setup and conventions. Report
+security problems privately; see [SECURITY.md](SECURITY.md).
+
+## Licence
+
+[MIT](LICENSE). The sample aisle photos are from Unsplash under the Unsplash
+licence (see `/credits`).

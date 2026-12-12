@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/tueely/laxmihari/security/advisories/new
+    about: Report vulnerabilities privately, not in a public issue.
+  - name: Run it locally
+    url: https://github.com/tueely/laxmihari/blob/main/CONTRIBUTING.md#run-it-on-your-machine
+    about: How to set up your own copy with sample data.

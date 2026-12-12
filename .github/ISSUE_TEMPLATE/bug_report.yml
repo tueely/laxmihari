@@ -1,0 +1,57 @@
+name: Bug report
+description: Something on the website, till or dashboard doesn't work or looks wrong
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please describe the bug so someone can reproduce it on a **local copy** with the sample data ([how to run it](https://github.com/tueely/laxmihari/blob/main/CONTRIBUTING.md#run-it-on-your-machine)).
+        Don't include real customer names, phone numbers or orders. Report security problems [privately](https://github.com/tueely/laxmihari/security/advisories/new) instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Website (shop, checkout, order status)
+        - Till (/pos)
+        - Dashboard
+        - Receipts
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The URL path, for example /dashboard or /shop/cables
+      placeholder: /dashboard
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Which role you signed in as, what you clicked or typed, and the screen size
+      placeholder: |
+        1. Sign in with the owner PIN
+        2. Open /dashboard
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happens
+      description: Screenshots help a lot
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+      description: How someone will know it's fixed
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 131 on Windows, 1366×768
