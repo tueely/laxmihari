@@ -33,7 +33,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   return (
     <>
       {/* Hero: search first, because most visitors arrive knowing what they need. */}
-      <section className="on-dark relative overflow-hidden bg-brand text-white">
+      <section className="on-dark relative z-10 bg-brand text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-10 pb-14 sm:px-6 sm:pt-14 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-14 lg:pb-20">
           <div>
             <h1 className="stamp text-[2.6rem] sm:text-6xl lg:text-[4.4rem]">
