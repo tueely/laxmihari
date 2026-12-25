@@ -1,4 +1,4 @@
-import { MessageCircle, Phone } from "lucide-react";
+import { Cable, Lightbulb, MessageCircle, Phone, Plug, Wrench } from "lucide-react";
 import { Link } from "react-router";
 import { CableSection } from "~/components/site/cable";
 import { ProductPlate } from "~/components/site/product";
@@ -97,9 +97,20 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </li>
           ))}
           <li>
-            <Link to="/shop" className="flex h-full min-h-40 flex-col justify-end rounded-lg bg-navy p-4 text-white hover:bg-brand-deep">
-              <span className="stamp-sm text-xl">Everything</span>
-              <span className="mt-1 text-sm text-white/75">The full price list, with stock</span>
+            <Link to="/shop" className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white hover:border-brand">
+              <div className="flex aspect-[4/3] items-center justify-center bg-brand-soft text-brand/80 transition-colors duration-300 group-hover:text-brand" aria-hidden>
+                <div className="grid grid-cols-2 gap-3 transition-transform duration-300 group-hover:scale-[1.03] sm:gap-4">
+                  {[Cable, Lightbulb, Plug, Wrench].map((Icon, i) => (
+                    <span key={i} className="flex size-10 items-center justify-center rounded-md bg-white/80 shadow-xs ring-1 ring-brand/10 sm:size-12">
+                      <Icon className="size-5 sm:size-6" />
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="px-3 py-3 sm:px-4">
+                <h3 className="leading-snug font-semibold text-navy group-hover:text-brand">Everything</h3>
+                <p className="spec mt-0.5 text-sm text-steel">The full price list, with stock</p>
+              </div>
             </Link>
           </li>
         </ul>
